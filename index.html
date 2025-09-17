@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাংগামাটি রাইফেলস সরকারি প্রাথমিক বিদ্যালয়</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+        :root { --primary: #1a73e8; --secondary: #0d47a1; --accent: #ff5722; --light: #f5f7fa; --dark: #1e293b; --white: #ffffff; }
+        body { background-color: #f0f2f5; color: var(--dark); line-height: 1.6; padding-bottom: 70px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .school-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .school-title h1 { font-size: 1.4rem; font-weight: 700; margin: 0; text-align: left; }
+        .school-title p { font-size: 0.9rem; opacity: 0.9; text-align: left; margin: 0; }
+        .profile-icon-container { position: relative; }
+        .profile-icon { font-size: 1.8rem; cursor: pointer; }
+        .auth-popup { display: none; position: absolute; top: 45px; right: 0; background: var(--white); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 180px; z-index: 1000; overflow: hidden; }
+        .auth-popup a { display: flex; align-items: center; padding: 12px 15px; color: var(--dark); text-decoration: none; font-size: 0.95rem; cursor: pointer; }
+        .auth-popup a:hover { background-color: #f1f1f1; }
+        .auth-popup a i { margin-right: 10px; color: var(--primary); width: 20px; text-align: center; }
+        .notice-board-container { background: var(--accent); color: white; height: 50px; display: flex; align-items: center; overflow: hidden; }
+        .main-content { padding: 20px 0; }
+        .welcome-banner { background: linear-gradient(to right, #1a73e8, #0d47a1); border-radius: 12px; padding: 25px; color: white; margin-bottom: 30px; text-align: center; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .feature-card { background: var(--white); border-radius: 12px; padding: 20px 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.05); cursor: pointer; }
+        .feature-icon { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; font-size: 1.5rem; }
+        .feature-card h3 { font-size: 0.95rem; font-weight: 600; }
+        .info-section { background: var(--white); border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); display: none; }
+        .info-section ul { list-style: none; padding-left: 0; }
+        .info-section ul li { background: #f9f9f9; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--primary); }
+        .section-title { font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+        .edit-icon { cursor: pointer; color: var(--primary); font-size: 1.2rem; }
+        .class-selector { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .class-btn { padding: 10px 18px; background: var(--light); border: 2px solid var(--primary); border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .class-btn.active { background: var(--primary); color: white; }
+        .data-table-container { overflow-x: auto; margin-top: 20px; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        .data-table th { background: var(--primary); color: white; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; }
+        .form-group button { display: block; width: 100%; padding: 12px; border-radius: 8px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; background-color: var(--primary); color: white; }
+        .modal { display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .modal-content { background-color: #fff; padding: 25px; border-radius: 12px; width: 90%; max-width: 400px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 20px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .modal h2 { margin-bottom: 20px; text-align: center; }
+        .permanent-location { padding: 20px 15px; background-color: var(--white); margin-top: 20px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .permanent-location h2 { text-align: center; margin-bottom: 15px; }
+        .permanent-location iframe { width: 100%; height: 250px; border-radius: 12px; border: 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+        .gallery-grid img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; }
+        .social-links { margin-top: 20px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; }
+        .social-links a { text-decoration: none; color: var(--primary); font-weight: 600; display: flex; align-items: center; font-size: 0.95rem; }
+        .social-links a i { margin-right: 8px; font-size: 1.3rem; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; background-color: var(--white); padding: 8px 0; box-shadow: 0 -2px 8px rgba(0,0,0,0.1); z-index: 100; }
+        .nav-item { text-align: center; color: #888; font-size: 0.8rem; cursor: pointer; flex: 1; }
+        .nav-item.active { color: var(--primary); font-weight: 600; }
+        .nav-item i { font-size: 1.4rem; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+    <header class="school-header">
+        <div class="school-title"><h1>রাংগামাটি রাইফেলস সরকারি প্রাথমিক বিদ্যালয়</h1><p>স্থাপিত : ১৯৭১</p></div>
+        <div class="profile-icon-container"><i class="fas fa-user-circle profile-icon" id="profileIcon"></i><div class="auth-popup" id="authPopup"><a id="loginBtn"><i class="fas fa-sign-in-alt"></i> লগইন</a><a id="registerBtn"><i class="fas fa-user-plus"></i> রেজিস্ট্রেশন</a></div></div>
+    </header>
+    <div class="notice-board-container"><marquee class="notice-text">বার্ষিক ক্রীড়া প্রতিযোগিতা ২০ নভেম্বর।</marquee></div>  <div class="container">
+    <main class="main-content">
+        <div id="homeContent">
+            <div class="welcome-banner"><h2>আমাদের অ্যাপে স্বাগতম</h2><p>সকল তথ্য এখন এক জায়গায়</p></div>
+            <div class="features-grid">
+                <div class="feature-card" data-target="studentInfo"><div class="feature-icon"><i class="fas fa-users"></i></div><h3>শিক্ষার্থীর তথ্য</h3></div>
+                <div class="feature-card" data-target="resultInfo"><div class="feature-icon"><i class="fas fa-chart-bar"></i></div><h3>ফলাফল</h3></div>
+                <div class="feature-card" data-target="syllabusInfo"><div class="feature-icon"><i class="fas fa-book"></i></div><h3>সিলেবাস</h3></div>
+                <div class="feature-card" data-target="scoutInfo"><div class="feature-icon"><i class="fas fa-hiking"></i></div><h3>ক্যাব স্কাউট</h3></div>
+                <div class="feature-card" data-target="eventsInfo"><div class="feature-icon"><i class="fas fa-calendar-day"></i></div><h3>বিদ্যালয় প্রোগ্রাম</h3></div>
+                <div class="feature-card" data-target="holidayInfo"><div class="feature-icon"><i class="fas fa-calendar-alt"></i></div><h3>ছুটির তালিকা</h3></div>
+                <div class="feature-card" data-target="teachersInfo"><div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div><h3>শিক্ষক</h3></div>
+                <div class="feature-card" data-target="complaintInfo"><div class="feature-icon"><i class="fas fa-comment-dots"></i></div><h3>অভিযোগ</h3></div>
+                <div class="feature-card" data-target="galleryInfo"><div class="feature-icon"><i class="fas fa-images"></i></div><h3>গ্যালারী</h3></div>
+            </div>
+        </div>
+
+        <div class="info-section" id="profileInfo">
+            <div class="section-title"><span><i class="fas fa-user"></i> আমার প্রোফাইল</span><i class="fas fa-edit edit-icon" id="editProfileIcon"></i></div>
+            <div id="profileDisplay">
+                <p><strong>নাম:</strong> একজন ব্যবহারকারী</p>
+                <p><strong>ক্লাস:</strong> পঞ্চম</p>
+                <div class="permanent-location">
+                    <h2 class="section-title" style="justify-content: center;"><span><i class="fas fa-map-marker-alt"></i> আমাদের অবস্থান</span></h2>
+                    <iframe src="https://maps.app.goo.gl/UMfJVhNWvhtgqj8z6?g_st=ac" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                 <div class="social-links">
+                    <a href="https://m.me/j/AbbQDoSN-ibzDi30/" target="_blank"><i class="fab fa-facebook-messenger"></i> মেসেজ গ্রুপ</a>
+                    <a href="https://www.facebook.com/rangamati.rifles.govt.primary.school?mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i> ফেসবুক পেজ</a>
+                </div>
+            </div>
+            <form id="profileUpdateForm" style="display: none;">
+                <div class="form-group"><label for="profileName">নাম</label><input type="text" id="profileName" value="একজন ব্যবহারকারী"></div>
+                <div class="form-group"><label for="profileClass">ক্লাস</label><input type="text" id="profileClass" value="পঞ্চম"></div>
+                <div class="form-group"><button type="submit">সংরক্ষণ করুন</button></div>
+            </form>
+        </div>
+        <div class="info-section" id="studentInfo"><h2 class="section-title"><span><i class="fas fa-users"></i> শিক্ষার্থীর তথ্য</span></h2><div class="class-selector"></div><div class="data-table-container"><table class="data-table"><thead><tr><th>রোল</th><th>নাম</th></tr></thead><tbody id="studentData"></tbody></table></div></div>
+        <div class="info-section" id="resultInfo"><h2 class="section-title"><span><i class="fas fa-chart-bar"></i> পরীক্ষার ফলাফল</span></h2><div class="class-selector"></div><div class="data-table-container"><table class="data-table"><thead><tr><th>রোল</th><th>নাম</th><th>বাংলা</th><th>ইংরেজি</th><th>গণিত</th><th>মোট</th><th>গ্রেড</th></tr></thead><tbody id="resultData"></tbody></table></div></div>
+        <div class="info-section" id="syllabusInfo"><h2 class="section-title"><span><i class="fas fa-book"></i> ক্লাস সিলেবাস</span></h2><div class="class-selector"></div><div id="syllabusContent"><p>অনুগ্রহ করে শ্রেণি নির্বাচন করুন...</p></div></div>
+        <div class="info-section" id="teachersInfo"><h2 class="section-title"><span><i class="fas fa-chalkboard-teacher"></i> শিক্ষকদের তথ্য</span></h2><div class="data-table-container"><table class="data-table"><thead><tr><th>নাম</th><th>পদবী</th><th>মোবাইল</th></tr></thead><tbody id="teacherData"></tbody></table></div></div>
+        <div class="info-section" id="complaintInfo">
+            <h2 class="section-title"><span><i class="fas fa-comment-dots"></i> অভিযোগ ও পরামর্শ</span></h2>
+            <form id="complaintForm">
+                <div class="form-group"><label for="complaintName">আপনার নাম (ঐচ্ছিক)</label><input type="text" id="complaintName"></div>
+                <div class="form-group"><label for="complaintEmail">আপনার ইমেইল (ঐচ্ছিক)</label><input type="email" id="complaintEmail"></div>
+                <div class="form-group"><label for="complaintText">আপনার অভিযোগ/পরামর্শ</label><textarea id="complaintText" rows="5" required></textarea></div>
+                <div class="form-group"><button type="submit">জমা দিন</button></div>
+            </form>
+            <p id="complaintMessage" style="margin-top: 15px; text-align: center; display: none;"></p>
+        </div>
+        <div class="info-section" id="galleryInfo">
+            <h2 class="section-title"><span><i class="fas fa-images"></i> ছবি গ্যালারী</span></h2>
+            <div class="gallery-grid" id="imageGallery">
+                <!-- Demo images will be loaded here by script.js -->
+                <img src="https://via.placeholder.com/150/FF5722/FFFFFF?text=Image+1" alt="Gallery Image 1">
+                <img src="https://via.placeholder.com/150/1A73E8/FFFFFF?text=Image+2" alt="Gallery Image 2">
+                <img src="https://via.placeholder.com/150/0D47A1/FFFFFF?text=Image+3" alt="Gallery Image 3">
+                <img src="https://via.placeholder.com/150/8BC34A/FFFFFF?text=Image+4" alt="Gallery Image 4">
+                <img src="https://via.placeholder.com/150/FFC107/FFFFFF?text=Image+5" alt="Gallery Image 5">
+                <img src="https://via.placeholder.com/150/9C27B0/FFFFFF?text=Image+6" alt="Gallery Image 6">
+            </div>
+        </div>
+        <div class="info-section" id="scoutInfo"><h2 class="section-title"><span><i class="fas fa-hiking"></i> ক্যাব স্কাউট প্রোগ্রাম</span></h2><ul><li>সাপ্তাহিক সমাবেশ: প্রতি শনিবার</li></ul></div>
+        <div class="info-section" id="eventsInfo"><h2 class="section-title"><span><i class="fas fa-calendar-day"></i> বিদ্যালয়ের প্রোগ্রাম</span></h2><ul><li>বার্ষিক ক্রীড়া প্রতিযোগিতা: ২০ নভেম্বর</li></ul></div>
+        <div class="info-section" id="holidayInfo"><h2 class="section-title"><span><i class="fas fa-calendar-alt"></i> ছুটির তালিকা</span></h2><ul><li>শীতকালীন ছুটি: ২৫ ডিসেম্বর - ৩১ ডিসেম্বর</li></ul></div>
+    </main>
+</div>
+
+
+<footer class="bottom-nav">
+    <div class="nav-item active" data-target="homeContent"><i class="fas fa-home"></i><span>হোম</span></div>
+    <div class="nav-item" data-target="profileInfo"><i class="fas fa-user"></i><span>প্রোফাইল</span></div>
+</footer>
+
+<div id="loginModal" class="modal"><div class="modal-content"><span class="close-modal">×</span><h2>লগইন করুন</h2><form id="loginForm"><input type="email" placeholder="আপনার জিমেইল" required><input type="password" placeholder="পাসওয়ার্ড" required><button type="submit">লগইন</button></form></div></div>
+<div id="registerModal" class="modal"><div class="modal-content"><span class="close-modal">×</span><h2>নতুন একাউন্ট খুলুন</h2><form id="registerForm"><input type="text" placeholder="আপনার নাম" required><input type="email" placeholder="আপনার জিমেইল" required><input type="password" placeholder="পাসওয়ার্ড দিন" required><button type="submit">রেজিস্ট্রেশন</button></form></div></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
